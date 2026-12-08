@@ -1,0 +1,46 @@
+plugins {
+    id 'com.android.application'
+}
+
+def ksPath = System.getenv('R3_KEYSTORE')
+
+android {
+    namespace 'id.bga.riset.r3'
+    compileSdk 34
+
+    defaultConfig {
+        applicationId 'id.bga.riset.r3'
+        minSdk 24
+        targetSdk 34
+        versionCode((System.getenv('GITHUB_RUN_NUMBER') ?: '1').toInteger())
+        versionName '3.7.0'
+    }
+
+    signingConfigs {
+        release {
+            if (ksPath) {
+                storeFile file(ksPath)
+                storePassword System.getenv('R3_KEYSTORE_PASS')
+                keyAlias 'risetr3'
+                keyPassword System.getenv('R3_KEYSTORE_PASS')
+            }
+        }
+    }
+
+    buildTypes {
+        release {
+            minifyEnabled false
+            signingConfig ksPath ? signingConfigs.release : signingConfigs.debug
+        }
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+
+    lint {
+        abortOnError false
+        checkReleaseBuilds false
+    }
+}
