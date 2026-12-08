@@ -1,0 +1,9 @@
+{
+ "versi": "3.8.0",
+ "data": "2026-12-08T11:11:15+07:00",
+ "label": "8 Des 2026 11.11",
+ "catatan": "Pemberitahuan versi baru otomatis; paket Windows dan Android dirakit bersama.",
+ "android": "https://github.com/danielginting095/Research-Region-3/releases/latest/download/Riset-R3.apk",
+ "windows": "https://github.com/danielginting095/Research-Region-3/releases/latest/download/Research-Agronomy-Region-3-Windows.zip",
+ "dashboard": "https://claude.ai/artifact/QL7Gp9v2KbkJA1yhYfzs1M"
+}
