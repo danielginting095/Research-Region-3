@@ -1,4 +1,4 @@
-name: Rakit APK Android
+name: Rakit aplikasi Android & Windows
 
 on:
   push:
@@ -8,8 +8,12 @@ on:
 permissions:
   contents: write
 
+concurrency:
+  group: rilis
+  cancel-in-progress: false
+
 jobs:
-  apk:
+  rilis:
     runs-on: ubuntu-latest
     timeout-minutes: 30
     steps:
@@ -32,28 +36,59 @@ jobs:
             echo "$KS_B64" | base64 -d > "$RUNNER_TEMP/risetr3.jks"
             echo "R3_KEYSTORE=$RUNNER_TEMP/risetr3.jks" >> "$GITHUB_ENV"
           else
-            echo "::warning::Secret R3_KEYSTORE_B64 belum diisi; APK ditandatangani kunci debug."
+            echo "::warning::Secret R3_KEYSTORE_B64 belum diisi; APK ditandatangani kunci debug (pembaruan harus uninstall dulu)."
           fi
 
-      - name: Rakit APK
+      - name: Rakit APK Android
         env:
           R3_KEYSTORE_PASS: ${{ secrets.R3_KEYSTORE_PASS }}
-        run: gradle :app:assembleRelease --no-daemon --stacktrace
+        run: |
+          gradle :app:assembleRelease --no-daemon --stacktrace
+          cp app/build/outputs/apk/release/app-release.apk Riset-R3.apk
 
-      - name: Beri nama APK
-        run: cp app/build/outputs/apk/release/app-release.apk Riset-R3.apk
+      - name: Kemas aplikasi Windows
+        run: |
+          D="Research Agronomy Region 3 - Aplikasi Offline"
+          rm -rf pkg && mkdir -p "pkg/$D/app"
+          cp -r app/src/main/assets/www/. "pkg/$D/app/"
+          mv "pkg/$D/app/index.html" "pkg/$D/app/Research Agronomy Region 3.html"
+          cp windows/aplikasi.ps1 windows/ikon.ico "pkg/$D/app/"
+          cp windows/*.bat "windows/BACA DULU.txt" "pkg/$D/"
+          (cd pkg && zip -q -r -9 ../Research-Agronomy-Region-3-Windows.zip "$D")
+          ls -la Riset-R3.apk Research-Agronomy-Region-3-Windows.zip
 
-      - uses: actions/upload-artifact@v4
-        with:
-          name: Riset-R3-apk
-          path: Riset-R3.apk
+      - name: Baca versi
+        id: v
+        run: |
+          echo "versi=$(jq -r .versi versi.json)" >> "$GITHUB_OUTPUT"
+          echo "label=$(jq -r .label versi.json)" >> "$GITHUB_OUTPUT"
+          jq -r '.catatan // ""' versi.json > catatan.txt
 
       - name: Terbitkan rilis
         uses: softprops/action-gh-release@v2
         with:
-          tag_name: android-${{ github.run_number }}
-          name: Riset R3 Android v3.7.0 (build ${{ github.run_number }})
-          body: |
-            Aplikasi Android Research Agronomy Region 3 (offline). Unduh Riset-R3.apk di HP, buka, lalu izinkan pemasangan dari sumber ini.
-          files: Riset-R3.apk
+          tag_name: rilis-${{ github.run_number }}
+          name: Riset R3 v${{ steps.v.outputs.versi }} · data ${{ steps.v.outputs.label }}
+          body_path: catatan.txt
+          files: |
+            Riset-R3.apk
+            Research-Agronomy-Region-3-Windows.zip
+            versi.json
           make_latest: true
+
+      - name: Umumkan versi ke aplikasi (cabang rilis)
+        run: |
+          cp versi.json "$RUNNER_TEMP/versi.json"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          if git ls-remote --exit-code --heads origin rilis >/dev/null; then
+            git fetch --depth=1 origin rilis
+            git worktree add -B rilis "$RUNNER_TEMP/rilis" FETCH_HEAD
+          else
+            git worktree add --orphan -b rilis "$RUNNER_TEMP/rilis"
+          fi
+          cp "$RUNNER_TEMP/versi.json" "$RUNNER_TEMP/rilis/versi.json"
+          cd "$RUNNER_TEMP/rilis"
+          git add versi.json
+          git commit -m "versi ${{ steps.v.outputs.versi }} (data ${{ steps.v.outputs.label }})" || echo "versi.json tidak berubah"
+          git push origin rilis

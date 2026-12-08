@@ -1,0 +1,38 @@
+﻿RESEARCH AGRONOMY REGION 3 - APLIKASI OFFLINE (Windows)
+Versi 3.8.0 - data dikemas 8 Des 2026 11.11 WIB
+
+CARA MEMASANG
+1. Ekstrak ZIP ini (klik kanan > Extract All). Jangan dijalankan dari dalam ZIP.
+2. Klik dua kali "Pasang Aplikasi.bat".
+   Bila muncul "Windows protected your PC", pilih More info > Run anyway
+   (skrip ini hanya menyalin aplikasi ke folder Anda dan membuat ikon).
+3. Ikon "Research Agronomy Region 3" muncul di Desktop dan menu Start.
+   Aplikasi terbuka di jendelanya sendiri (Microsoft Edge mode aplikasi), tanpa internet.
+
+Mau mencoba tanpa memasang? Klik dua kali "Buka Tanpa Memasang.bat".
+Mau menghapus? Klik dua kali "Hapus Aplikasi.bat" (folder data D:\Research Region 3 tidak disentuh).
+
+PEMBARUAN OTOMATIS
+Saat laptop tersambung internet, aplikasi memeriksa versi terbaru (saat dibuka, saat
+internet tersambung kembali, dan tiap 6 jam). Bila ada, muncul bilah hijau
+"Versi baru tersedia" dengan tombol "Unduh pembaruan". Ekstrak ZIP baru lalu jalankan
+lagi "Pasang Aplikasi.bat" - versi lama diganti, input lapangan di laptop tetap ada.
+Cek manual: Lainnya > Periksa pembaruan.
+Tautan paket terbaru: https://github.com/danielginting095/Research-Region-3/releases/latest/download/Research-Agronomy-Region-3-Windows.zip
+
+ISI APLIKASI (sama dengan dashboard online saat paket dibuat)
+- Semua menu dan data: produksi, peta blok, modul folder, Hubungkan Data, Detail blok,
+  Ide Inovasi & Riset beserta alat rancangan percobaan.
+- Memo & SOP R&D: 901 dokumen (798 memo/SOP + 12 Materi BGA + 91 pustaka) berikut teksnya.
+- Buat PowerPoint / Excel / PDF / Slideshow (pustaka PowerPoint ikut di folder lib).
+- File laporan di folder app\files.
+- Input data lapangan: tersimpan di laptop ini, dikirim ke dashboard online lewat
+  "Salin & kirim ke dashboard" saat ada internet.
+- Ukuran halaman aplikasi: 13.1 MB.
+
+YANG BUTUH INTERNET / TIDAK IKUT
+- Tanya AI, Diskusi AI dan tanggapan ide tim hanya di dashboard online.
+- File asli PDF memo tidak dikemas; "Buka dari laptop" membukanya dari D:\Research Region 3.
+
+KERAHASIAAN
+Paket ini memuat teks memo internal R&D. Bagikan hanya kepada pembaca yang berhak.
